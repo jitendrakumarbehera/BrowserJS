@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrowserJs Standalone Example</title>
+    <!-- Include TypeScript Compiler for in-browser decorator support -->
+    <script src="https://unpkg.com/typescript@latest/lib/typescript.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            color: #fff;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            background: #e0234e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #000;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Browser-BrowserJS Example Preview</h1>
+    <p>This page demonstrates building and booting a BrowserJS application directly in the client using the framework
+        bundle, without the CLI or Virtual File System.</p>
+
+    <button onclick="testApi()">Fetch /api/hello</button>
+    <pre id="output">App is booting...</pre>
+
+    <!-- Import the packed framework bundle -->
+    <script src="../framework.js"></script>
+
+    <!-- Application Code -->
+    <script>
+        // Use the globally exposed framework components
+        const tsCode = `
+            const { Controller, Get, Post, Body, Module, BrowserJsFactory, setupMainThreadMessaging } = window.BrowserJs;
+
+            @Controller('hello')
+            class AppController {
+                @Get()
+                getHello() {
+                    return { message: 'Hello from standalone Browser-BrowserJS!', time: new Date() };
+                }
+            }
+
+            @Module({
+                controllers: [AppController]
+            })
+            class AppModule {}
+
+            async function bootstrap() {
+                const app = await BrowserJsFactory.create(AppModule);
+                
+                // Re-bind the Service Worker messaging listener to the new container
+                setupMainThreadMessaging(app);
+                
+                const router = Reflect.getMetadata('router', app);
+                console.log('App Router Setup:', router);
+                
+                document.getElementById('output').innerText = 'App Booted! Ready for requests.\\nService Worker is listening on /api/';
+            }
+            async function init() {
+                if ('serviceWorker' in navigator) {
+                    try {
+                        await navigator.serviceWorker.register('../sw.js', { scope: '/' });
+                    } catch (e) {
+                        console.error('SW Registration failed', e);
+                    }
+                }
+                bootstrap();
+            }
+            
+            init();
+        `;
+
+        // Transpile TypeScript (with decorators) to executable JS globally
+        const result = ts.transpileModule(tsCode, {
+            compilerOptions: {
+                target: ts.ScriptTarget.ES2022,
+                experimentalDecorators: true,
+                emitDecoratorMetadata: true
+            }
+        });
+
+        // Evaluate the transpiled Application Closure
+        console.log("Transpiled Code:\\n", result.outputText);
+        eval(result.outputText);
+
+        // UI Fetch Test
+        async function testApi() {
+            const out = document.getElementById('output');
+            out.innerText = 'Fetching /api/hello...';
+            try {
+                const res = await fetch('/api/hello');
+                const data = await res.json();
+                out.innerText = JSON.stringify(data, null, 2);
+            } catch (e) {
+                out.innerText = 'Error: ' + e.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

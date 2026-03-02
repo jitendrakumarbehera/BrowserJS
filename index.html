@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser SDK - BrowserJS Emulator</title>
+    <script src="https://unpkg.com/typescript@latest/lib/typescript.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Preview Panel -->
+        <div id="preview-panel">
+            <div class="panel-header">
+                <div class="window-controls">
+                    <span class="control close"></span>
+                    <span class="control minimize"></span>
+                    <span class="control maximize"></span>
+                </div>
+                <div class="address-bar">
+                    <span class="url">localhost:3000</span>
+                    <button id="reload-btn" title="Reload Preview">&#x21bb;</button>
+                </div>
+            </div>
+            <div class="iframe-container">
+                <iframe id="app-preview" src="about:blank"></iframe>
+            </div>
+        </div>
+
+        <!-- Resizer -->
+        <div id="resizer"></div>
+
+        <!-- Terminal Panel -->
+        <div id="terminal-panel">
+            <div class="panel-header terminal-header">
+                <span>Terminal</span>
+            </div>
+            <div id="terminal-output">
+                <div class="log info">Welcome to the BrowserJS Browser Emulator! Type 'help' for a list of commands.</div>
+            </div>
+            <div id="terminal-input-line">
+                <span class="prompt">user@browser:~/project$</span>
+                <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+            </div>
+        </div>
+    </div>
+    <script src="bundle.js"></script>
+</body>
+
+</html>

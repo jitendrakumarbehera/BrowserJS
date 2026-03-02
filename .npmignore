@@ -1,0 +1,9 @@
+node_modules/
+example/
+src/
+webpack.config.js
+tsconfig.json
+.eslintrc
+.gitignore
+.npmignore
+*.log

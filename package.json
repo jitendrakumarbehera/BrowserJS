@@ -1,0 +1,37 @@
+{
+  "name": "browserjs",
+  "version": "1.0.0",
+  "description": "Browser-based BrowserJS implementation",
+  "main": "dist/framework.js",
+  "types": "dist/framework.d.ts",
+  "bin": {
+    "browserjs": "bin/browserjs.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "author": "",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "nestjs",
+    "framework",
+    "service-worker",
+    "di"
+  ],
+  "scripts": {
+    "start": "npm run build && npx serve dist",
+    "build": "webpack --mode development",
+    "watch": "webpack --mode development --watch"
+  },
+  "dependencies": {
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^12.0.2",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
