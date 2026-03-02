@@ -13,7 +13,7 @@ export interface PipeTransform<T = any, R = any> {
 export interface CallHandler<T = any> {
     handle(): Promise<T>;
 }
-export interface BrowserJsInterceptor<T = any, R = any> {
+export interface KernelJsInterceptor<T = any, R = any> {
     intercept(context: ExecutionContext, next: CallHandler<T>): Promise<R>;
 }
 export interface ExceptionFilter<T = any> {

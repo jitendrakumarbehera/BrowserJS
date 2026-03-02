@@ -1,4 +1,4 @@
-﻿import { Module } from '@browserjs/common';
+﻿import { Module } from 'kerneljs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BrowserJs Standalone Example</title>
+    <title>KernelJs Standalone Example</title>
     <!-- Include TypeScript Compiler for in-browser decorator support -->
     <script src="https://unpkg.com/typescript@latest/lib/typescript.js"></script>
     <style>
@@ -38,8 +38,8 @@
 </head>
 
 <body>
-    <h1>Browser-BrowserJS Example Preview</h1>
-    <p>This page demonstrates building and booting a BrowserJS application directly in the client using the framework
+    <h1>Browser-KernelJS Example Preview</h1>
+    <p>This page demonstrates building and booting a KernelJS application directly in the client using the framework
         bundle, without the CLI or Virtual File System.</p>
 
     <button onclick="testApi()">Fetch /api/hello</button>
@@ -52,13 +52,13 @@
     <script>
         // Use the globally exposed framework components
         const tsCode = `
-            const { Controller, Get, Post, Body, Module, BrowserJsFactory, setupMainThreadMessaging } = window.BrowserJs;
+            const { Controller, Get, Post, Body, Module, KernelJsFactory, setupMainThreadMessaging } = window.KernelJs;
 
             @Controller('hello')
             class AppController {
                 @Get()
                 getHello() {
-                    return { message: 'Hello from standalone Browser-BrowserJS!', time: new Date() };
+                    return { message: 'Hello from standalone Browser-KernelJS!', time: new Date() };
                 }
             }
 
@@ -68,7 +68,7 @@
             class AppModule {}
 
             async function bootstrap() {
-                const app = await BrowserJsFactory.create(AppModule);
+                const app = await KernelJsFactory.create(AppModule);
                 
                 // Re-bind the Service Worker messaging listener to the new container
                 setupMainThreadMessaging(app);

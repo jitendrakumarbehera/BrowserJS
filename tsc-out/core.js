@@ -49,7 +49,7 @@ function createParamDecorator(type, name) {
     };
 }
 // --- Dependency Injection Container ---
-export class BrowserJsFactory {
+export class KernelJsFactory {
     static async create(moduleClass) {
         const app = new ApplicationContainer(moduleClass);
         await app.initialize();

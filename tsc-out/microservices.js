@@ -19,7 +19,7 @@ export const EventPattern = (pattern) => {
 // --- Client Proxy for V-Microservices ---
 export class ClientProxy {
     channel;
-    constructor(channelName = 'browserjs_microservices') {
+    constructor(channelName = 'kerneljs_microservices') {
         this.channel = new BroadcastChannel(channelName);
     }
     send(pattern, data) {
@@ -40,7 +40,7 @@ export class ClientProxy {
     }
 }
 // Global listener registrar
-export function registerMicroserviceListeners(instance, channelName = 'browserjs_microservices') {
+export function registerMicroserviceListeners(instance, channelName = 'kerneljs_microservices') {
     const messagePatterns = Reflect.getMetadata('message_patterns', instance.constructor) || [];
     const eventPatterns = Reflect.getMetadata('event_patterns', instance.constructor) || [];
     if (messagePatterns.length === 0 && eventPatterns.length === 0)

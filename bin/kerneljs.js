@@ -15,7 +15,7 @@ if (!command) {
 if (command === 'new') {
     const projectName = args[1];
     if (!projectName) {
-        console.error('Error: Please provide a project name. Example: browserjs new my-app');
+        console.error('Error: Please provide a project name. Example: karneljs new my-app');
         process.exit(1);
     }
 
@@ -38,7 +38,7 @@ if (command === 'new') {
             build: "webpack --mode development"
         },
         dependencies: {
-            "browserjs": frameworkPath,
+            "karneljs": frameworkPath,
             "reflect-metadata": "^0.2.2"
         },
         devDependencies: {
@@ -67,7 +67,7 @@ if (command === 'new') {
             "baseUrl": "./src",
             "outDir": "./dist",
             "paths": {
-                "@browserjs/*": ["./browserjs-proxy.ts"]
+                "karneljs/*": ["./karneljs-proxy.ts"]
             }
         },
         "include": ["src/**/*"]
@@ -89,9 +89,9 @@ if (command === 'new') {
         "    resolve: {\n" +
         "        extensions: ['.ts', '.js'],\n" +
         "        alias: {\n" +
-        "            '@browserjs/common': path.resolve(__dirname, 'src/browserjs-proxy.ts'),\n" +
-        "            '@browserjs/core': path.resolve(__dirname, 'src/browserjs-proxy.ts'),\n" +
-        "            '@browserjs/browser': path.resolve(__dirname, 'src/browserjs-proxy.ts')\n" +
+        "            'karneljs/common': path.resolve(__dirname, 'src/karneljs-proxy.ts'),\n" +
+        "            'karneljs/core': path.resolve(__dirname, 'src/karneljs-proxy.ts'),\n" +
+        "            'karneljs/browser': path.resolve(__dirname, 'src/karneljs-proxy.ts')\n" +
         "        }\n" +
         "    },\n" +
         "    module: {\n" +
@@ -107,19 +107,19 @@ if (command === 'new') {
         "        new CopyPlugin({\n" +
         "            patterns: [\n" +
         "                { from: 'index.html', to: 'index.html' },\n" +
-        "                { from: 'node_modules/browserjs/dist/framework.js', to: 'framework.js' },\n" +
-        "                { from: 'node_modules/browserjs/dist/sw.js', to: 'sw.js' }\n" +
+        "                { from: 'node_modules/karneljs/dist/framework.js', to: 'framework.js' },\n" +
+        "                { from: 'node_modules/karneljs/dist/sw.js', to: 'sw.js' }\n" +
         "            ]\n" +
         "        })\n" +
         "    ]\n" +
         "};";
     fs.writeFileSync(path.join(targetDir, 'webpack.config.js'), webpackConfig);
 
-    // src/browserjs-proxy.ts
-    const browserjsProxy = "// Proxy to the global window.BrowserJs loaded via framework.js\n" +
-        "export const { Controller, Get, Post, Body, Param, Injectable, Module, BrowserJsFactory } = (window as any).BrowserJs;\n" +
-        "export const setupMainThreadMessaging = (window as any).BrowserJs.setupMainThreadMessaging;\n";
-    fs.writeFileSync(path.join(targetDir, 'src', 'browserjs-proxy.ts'), browserjsProxy);
+    // src/karneljs-proxy.ts
+    const karneljsProxy = "// Proxy to the global window.KarnelJs loaded via framework.js\n" +
+        "export const { Controller, Get, Post, Body, Param, Injectable, Module, KarnelJsFactory } = (window as any).KarnelJs;\n" +
+        "export const setupMainThreadMessaging = (window as any).KarnelJs.setupMainThreadMessaging;\n";
+    fs.writeFileSync(path.join(targetDir, 'src', 'karneljs-proxy.ts'), karneljsProxy);
 
     // index.html
     const indexHtml = "<!DOCTYPE html>\n" +
@@ -135,11 +135,11 @@ if (command === 'new') {
         "    </style>\n" +
         "</head>\n" +
         "<body>\n" +
-        "    <h1>BrowserJs App: " + projectName + "</h1>\n" +
+        "    <h1>KarnelJs App: " + projectName + "</h1>\n" +
         "    <p>Loading application...</p>\n" +
         "    <button onclick=\"testApi()\">Fetch /api/hello</button>\n" +
         "    <pre id=\"output\"></pre>\n\n" +
-        "    <!-- Load BrowserJs global framework -->\n" +
+        "    <!-- Load KarnelJs global framework -->\n" +
         "    <script src=\"./framework.js\"></script>\n\n" +
         "    <!-- Load compiled app bundle -->\n" +
         "    <script src=\"./bundle.js\"></script>\n" +
@@ -172,13 +172,13 @@ if (command === 'new') {
     fs.writeFileSync(path.join(targetDir, 'index.html'), indexHtml);
 
     // src/main.ts
-    const mainTs = "import { BrowserJsFactory } from '@browserjs/core';\n" +
-        "import { setupMainThreadMessaging } from '@browserjs/browser';\n" +
+    const mainTs = "import { KarnelJsFactory } from 'karneljs/core';\n" +
+        "import { setupMainThreadMessaging } from 'karneljs/browser';\n" +
         "import { AppModule } from './app.module';\n\n" +
         "async function bootstrap() {\n" +
-        "    const app = await BrowserJsFactory.create(AppModule);\n" +
+        "    const app = await KarnelJsFactory.create(AppModule);\n" +
         "    setupMainThreadMessaging(app);\n" +
-        "    console.log('BrowserJS Application successfully started!');\n" +
+        "    console.log('KarnelJS Application successfully started!');\n" +
         "    const output = document.getElementById('output');\n" +
         "    if (output) {\n" +
         "        output.innerText = 'App Booted! Ready for requests. Run fetch(\"/api/hello\") in console, or click the button above.';\n" +
@@ -188,7 +188,7 @@ if (command === 'new') {
     fs.writeFileSync(path.join(targetDir, 'src', 'main.ts'), mainTs);
 
     // src/app.module.ts
-    const appModuleTs = "import { Module } from '@browserjs/common';\n" +
+    const appModuleTs = "import { Module } from 'karneljs/common';\n" +
         "import { AppController } from './app.controller';\n" +
         "import { AppService } from './app.service';\n\n" +
         "@Module({\n" +
@@ -200,7 +200,7 @@ if (command === 'new') {
     fs.writeFileSync(path.join(targetDir, 'src', 'app.module.ts'), appModuleTs);
 
     // src/app.controller.ts
-    const appControllerTs = "import { Controller, Get, Post, Body, Param } from '@browserjs/common';\n" +
+    const appControllerTs = "import { Controller, Get, Post, Body, Param } from 'karneljs/common';\n" +
         "import { AppService } from './app.service';\n\n" +
         "@Controller('hello')\n" +
         "export class AppController {\n" +
@@ -220,7 +220,7 @@ if (command === 'new') {
     fs.writeFileSync(path.join(targetDir, 'src', 'app.controller.ts'), appControllerTs);
 
     // src/app.service.ts
-    const appServiceTs = "import { Injectable } from '@browserjs/common';\n\n" +
+    const appServiceTs = "import { Injectable } from 'karneljs/common';\n\n" +
         "@Injectable()\n" +
         "export class AppService {\n" +
         "    getHello(): string {\n" +

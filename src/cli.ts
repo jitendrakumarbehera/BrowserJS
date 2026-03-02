@@ -18,7 +18,7 @@ export class CLI {
             'cd': this.cmdCd.bind(this),
             'cat': this.cmdCat.bind(this),
             'echo': this.cmdEcho.bind(this),
-            'browserjs': this.cmdBrowserJs.bind(this)
+            'kerneljs': this.cmdKernelJs.bind(this)
         };
     }
 
@@ -70,7 +70,7 @@ export class CLI {
         this.terminal.print('  cd <dir> - Change current directory');
         this.terminal.print('  cat <file>- Print file contents');
         this.terminal.print('  echo <txt>- Print text to terminal');
-        this.terminal.print('  browserjs- BrowserJS CLI Emulator');
+        this.terminal.print('  karneljs- KarnelJS CLI Emulator');
     }
 
     async cmdClear(args: string[]) {
@@ -149,7 +149,7 @@ export class CLI {
         }
     }
 
-    async cmdBrowserJs(args: string[]) {
+    async cmdKernelJs(args: string[]) {
         if (args.length === 0) {
             this.terminal.print('Available Commands:');
             this.terminal.print('  new <name>       - Creates a new application');
@@ -158,24 +158,24 @@ export class CLI {
         }
         const action = args[0];
         if (action === 'new') {
-            await this.browserjsNew(args[1]);
+            await this.kerneljsNew(args[1]);
         } else if (action === 'start') {
-            await this.browserjsStart();
+            await this.kerneljsStart();
         } else {
-            this.terminal.print(`browserjs: unknown command '${action}'`, 'error');
+            this.terminal.print(`kerneljs: unknown command '${action}'`, 'error');
         }
     }
 
-    async browserjsNew(projectName: string) {
+    async kerneljsNew(projectName: string) {
         if (!projectName) {
-            this.terminal.print('The `browserjs new` command requires a name argument.', 'error');
+            this.terminal.print('The `kerneljs new` command requires a name argument.', 'error');
             return;
         }
 
         const basePath = this.resolvePath(projectName);
 
         const files = {
-            'src/app.controller.ts': `import { Controller, Get } from '@browserjs/common';
+            'src/app.controller.ts': `import { Controller, Get } from 'kerneljs/common';
 import { AppService } from './app.service';
 
 @Controller('hello')
@@ -187,15 +187,15 @@ export class AppController {
     return this.appService.getHello();
   }
 }`,
-            'src/app.service.ts': `import { Injectable } from '@browserjs/common';
+            'src/app.service.ts': `import { Injectable } from 'kerneljs/common';
 
 @Injectable()
 export class AppService {
   getHello(): string {
-    return 'Hello from Browser-BrowserJS!';
+    return 'Hello from Browser-KernelJS!';
   }
 }`,
-            'src/app.module.ts': `import { Module } from '@browserjs/common';
+            'src/app.module.ts': `import { Module } from 'kerneljs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -205,15 +205,15 @@ import { AppService } from './app.service';
   providers: [AppService],
 })
 export class AppModule {}`,
-            'src/main.ts': `import { BrowserJsFactory } from '@browserjs/core';
-import { setupMainThreadMessaging } from '@browserjs/browser';
+            'src/main.ts': `import { KernelJsFactory } from 'kerneljs/core';
+import { setupMainThreadMessaging } from 'kerneljs/browser';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await BrowserJsFactory.create(AppModule);
+  const app = await KernelJsFactory.create(AppModule);
   // Re-bind the core to the SW Messaging
   setupMainThreadMessaging(app);
-  console.log('BrowserJS Application successfully started!');
+  console.log('KernelJS Application successfully started!');
 }
 bootstrap();`
         };
@@ -230,13 +230,13 @@ bootstrap();`
         this.terminal.print(`Successfully initialized git.`, 'info');
     }
 
-    async browserjsStart() {
+    async kerneljsStart() {
         if (typeof ts === 'undefined') {
             this.terminal.print('TypeScript compiler (CDN) not loaded yet.', 'error');
             return;
         }
 
-        this.terminal.print('Starting BrowserJS Application in browser...', 'info');
+        this.terminal.print('Starting KernelJS Application in browser...', 'info');
 
         const basePath = this.terminal.currentDir === '/' ? '' : this.terminal.currentDir;
         const allFiles = await vfsInstance.listFiles();
@@ -250,11 +250,11 @@ bootstrap();`
         // Expose framework packages to evaluation scope via window
         // The compiled TS will use standard commonjs require()
         const frameworkPackages: any = {
-            '@browserjs/common': { ...coreApi, ...pipelineApi },
-            '@browserjs/core': { BrowserJsFactory: coreApi.BrowserJsFactory },
-            '@browserjs/microservices': microservicesApi,
-            '@browserjs/schedule': scheduleApi,
-            '@browserjs/browser': { setupMainThreadMessaging: (window as any)._setupMessaging || (() => console.log('Messaging hook not bound')) }
+            'kerneljs/common': { ...coreApi, ...pipelineApi },
+            'kerneljs/core': { KernelJsFactory: coreApi.KernelJsFactory },
+            'kerneljs/microservices': microservicesApi,
+            'kerneljs/schedule': scheduleApi,
+            'kerneljs/browser': { setupMainThreadMessaging: (window as any)._setupMessaging || (() => console.log('Messaging hook not bound')) }
         };
 
         // Poor-man's browser module registry

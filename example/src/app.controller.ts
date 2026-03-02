@@ -1,4 +1,4 @@
-﻿import { Controller, Get, Post, Body, Param } from '@browserjs/common';
+﻿import { Controller, Get, Post, Body, Param } from 'kerneljs/common';
 import { AppService } from './app.service';
 
 @Controller('hello')
