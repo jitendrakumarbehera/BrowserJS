@@ -30,15 +30,15 @@ npm install -g velojs
 ### 2. Create a New Project
 In the VeloJS mock terminal (or your own implementation), scaffold a new workspace:
 ```bash
-karneljs new my-app
+velojs new my-app
 cd my-app
 ```
 
 ### 3. Generate Components
 Generate controllers, services, or modules effortlessly using the virtual CLI:
 ```bash
-karneljs generate controller users
-karneljs g service users
+velojs generate controller users
+velojs g service users
 ```
 
 ### 4. Start the Development Server

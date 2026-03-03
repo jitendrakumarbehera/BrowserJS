@@ -14,11 +14,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (registration.installing) {
                 registration.installing.addEventListener('statechange', function () {
                     if (this.state === 'activated') {
-                        terminal.print('Service Worker Kernel activated.', 'success');
+                        terminal.print('Service Worker VeloJS activated.', 'success');
                     }
                 });
             } else if (registration.active) {
-                terminal.print('Service Worker Kernel active.', 'success');
+                terminal.print('Service Worker VeloJS active.', 'success');
             }
         } catch (error) {
             terminal.print(`Service Worker Registration Failed: ${error}`, 'error');
