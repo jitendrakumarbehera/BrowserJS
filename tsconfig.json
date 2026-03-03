@@ -10,7 +10,7 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "baseUrl": "./src",
-        "outDir": "./tsc-out",
+        "outDir": "tsc-out-",
         "declaration": true,
         "types": [
             "reflect-metadata"

@@ -1,13 +1,13 @@
-﻿# Browser-KernelJS Framework
+﻿# VeloJS Framework
 
-A sophisticated, entirely browser-based framework that mimics KernelJS's architecture, Dependency Injection, and Request Lifecycle, running completely on the client side without any Node.js backend.
+A sophisticated, entirely browser-based framework that mimics VeloJS's architecture, Dependency Injection, and Request Lifecycle, running completely on the client side without any Node.js backend.
 
 ## Features
 
 - **Virtual Node Environment**: Runs inside a browser using a Service Worker as a mock backend server intercepting `/api/*` fetch requests.
-- **KernelJS Decorators**: Full support for standard decorators (`@Controller`, `@Get`, `@Post`, `@Injectable`, `@Module`, `@Body`, `@Param`, etc.).
+- **VeloJS Decorators**: Full support for standard decorators (`@Controller`, `@Get`, `@Post`, `@Injectable`, `@Module`, `@Body`, `@Param`, etc.).
 - **Dependency Injection Container**: A robust DI system capable of resolving services, controllers, and pipeline components.
-- **Request Lifecycle Pipeline**: Supports familiar KernelJS concepts:
+- **Request Lifecycle Pipeline**: Supports familiar VeloJS concepts:
   - **Guards** (`@UseGuards`) for authorization.
   - **Pipes** (`@UsePipes`) for data transformation and validation.
   - **Interceptors** (`@UseInterceptors`) for wrapping execution context.
@@ -16,19 +16,19 @@ A sophisticated, entirely browser-based framework that mimics KernelJS's archite
 - **Task Scheduling**: Emulated `@Cron` decorators running interval-based tasks asynchronously.
 - **In-Browser TypeScript Transpilation**: Transpiles user code on the fly using `typescript` CDN.
 - **Virtual File System (VFS)**: Persistent IndexedDB storage.
-- **CLI Emulator**: A full visual terminal emulating standard bash and KernelJS CLI commands (`kerneljs new`, `kerneljs start`).
+- **CLI Emulator**: A full visual terminal emulating standard bash and VeloJS CLI commands (`velojs new`, `velojs start`).
 
 ## Getting Started
 
 ### 1. Global Installation
-Install the KernelJS module globally via npm:
+Install the VeloJS module globally via npm:
 ```bash
-npm install -g kerneljs
+npm install -g velojs
 ```
 *(Installing this module grants you the core Webpack bundles and TypeScript declarations to build browser-driven Node setups locally).*
 
 ### 2. Create a New Project
-In the KernelJS mock terminal (or your own implementation), scaffold a new workspace:
+In the VeloJS mock terminal (or your own implementation), scaffold a new workspace:
 ```bash
 karneljs new my-app
 cd my-app
@@ -60,17 +60,17 @@ fetch("/api/hello")
   .then(res => res.json())
   .then(console.log)
 ```
-The Service Worker intercepts the `fetch` and processes the request through your KernelJS `@Controller` methods completely offline!
+The Service Worker intercepts the `fetch` and processes the request through your VeloJS `@Controller` methods completely offline!
 
 ### 6. Build for Production
-When your app is complete, you can compile your KernelJS codebase into standard assets:
+When your app is complete, you can compile your VeloJS codebase into standard assets:
 ```bash
 npm run build
 ```
 *(Translates your `src/` modules into the `dist/` logic).*
 
 ### 7. Deploy to Static Storage
-Because KernelJS does not require a Node.js backend to serve APIs, you can deploy your application to **any static file hosting service**.
+Because VeloJS does not require a Node.js backend to serve APIs, you can deploy your application to **any static file hosting service**.
 Simply upload your compiled `dist/` folder (which includes your UI, the compiled `bundle.js`, and `sw.js` payload interceptor) to:
 - **GitHub Pages**
 - **Vercel**
@@ -83,8 +83,8 @@ Your application will function perfectly as an edge-isolated backend entirely in
 ## Architecture
 
 1. **Service Worker (`src/sw.ts`)**: Sits between the browser window and the network. When you make a `fetch('/api/users')`, the SW intercepts it and forwards it to the main thread via `MessageChannel`.
-2. **KernelJS Application Container (`src/core.ts`)**: The main thread receives the intercepted request, routes it mathematically via `@Get()` metadata, triggers Guards -> Interceptors -> Pipes, executes the controller handler, and sends the response back to the SW to resolve the original `fetch`.
-3. **CLI & VFS (`src/cli.ts` & `src/vfs.ts`)**: Provides the developer experience. Source files are written to IndexedDB. Upon `kerneljs start`, all TypeScript files are loaded, transpiled to JavaScript in memory, and evaluated into the DI Container.
+2. **VeloJS Application Container (`src/core.ts`)**: The main thread receives the intercepted request, routes it mathematically via `@Get()` metadata, triggers Guards -> Interceptors -> Pipes, executes the controller handler, and sends the response back to the SW to resolve the original `fetch`.
+3. **CLI & VFS (`src/cli.ts` & `src/vfs.ts`)**: Provides the developer experience. Source files are written to IndexedDB. Upon `velojs start`, all TypeScript files are loaded, transpiled to JavaScript in memory, and evaluated into the DI Container.
 
 ## Development
 
@@ -99,4 +99,4 @@ This compiles `src/` into `dist/bundle.js` and `dist/sw.js`.
 
 ## Example Project
 
-We have included an `example/` folder showing how standard KernelJS code translates into this environment. To run it, you can manually type this code into the VFS using the terminal (`echo "code" > src/app.module.ts`), or use the `kerneljs new` command which scaffolds a sample directly.
+We have included an `example/` folder showing how standard VeloJS code translates into this environment. To run it, you can manually type this code into the VFS using the terminal (`echo "code" > src/app.module.ts`), or use the `velojs new` command which scaffolds a sample directly.

@@ -23,7 +23,7 @@ export const EventPattern = (pattern: string): MethodDecorator => {
 export class ClientProxy {
     private channel: BroadcastChannel;
 
-    constructor(channelName: string = 'kerneljs_microservices') {
+    constructor(channelName: string = 'velojs_microservices') {
         this.channel = new BroadcastChannel(channelName);
     }
 
@@ -49,7 +49,7 @@ export class ClientProxy {
 }
 
 // Global listener registrar
-export function registerMicroserviceListeners(instance: any, channelName: string = 'kerneljs_microservices') {
+export function registerMicroserviceListeners(instance: any, channelName: string = 'velojs_microservices') {
     const messagePatterns = Reflect.getMetadata('message_patterns', instance.constructor) || [];
     const eventPatterns = Reflect.getMetadata('event_patterns', instance.constructor) || [];
 

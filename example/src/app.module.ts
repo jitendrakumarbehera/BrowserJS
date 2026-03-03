@@ -1,4 +1,4 @@
-﻿import { Module } from 'kerneljs/common';
+﻿import { Module } from 'velojs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 

@@ -1,11 +1,11 @@
 {
-  "name": "kerneljs",
-  "version": "1.1.0",
-  "description": "Browser-based KernelJS implementation",
+  "name": "velojs",
+  "version": "1.0.0",
+  "description": "Browser-based VeloJS implementation",
   "main": "dist/index.js",
   "types": "tsc-out/framework.d.ts",
   "bin": {
-    "kerneljs": "dist/cli.js"
+    "velojs": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -23,7 +23,7 @@
   ],
   "scripts": {
     "start": "npm run build && npx serve dist",
-    "build": "rimraf dist tsc-out && tsc && esbuild tsc-out/framework.js --bundle --format=esm --outfile=dist/index.js && esbuild tsc-out/sw.js --bundle --format=esm --outfile=dist/sw.js && esbuild bin/kerneljs.js --bundle --platform=node --outfile=dist/cli.js",
+    "build": "rimraf dist tsc-out && tsc && esbuild tsc-out/framework.js --bundle --format=esm --outfile=dist/index.js && esbuild tsc-out/sw.js --bundle --format=esm --outfile=dist/sw.js && esbuild bin/velojs.js --bundle --platform=node --outfile=dist/cli.js",
     "watch": "npm run build"
   },
   "dependencies": {
@@ -34,7 +34,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jitendrakumarbehera/KarnelJS.git"
+    "url": "git+https://github.com/jitendrakumarbehera/VeloJS.git"
   },
   "devDependencies": {
     "copy-webpack-plugin": "^12.0.2",

@@ -2,7 +2,7 @@
 import { Terminal } from './terminal';
 import { CLI } from './cli';
 import { setupMainThreadMessaging } from './messaging';
-import { KernelJsFactory } from './core';
+import { VeloJsFactory } from './core';
 
 document.addEventListener('DOMContentLoaded', async () => {
     // 1. Initialize Terminal (only if DOM elements exist)
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Define a dummy root module for the time being so the container boots up
     class AppModule { }
-    const app = await KernelJsFactory.create(AppModule);
+    const app = await VeloJsFactory.create(AppModule);
     setupMainThreadMessaging(app);
 
     // 2. Register Service Worker

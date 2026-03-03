@@ -1,5 +1,5 @@
 ﻿import 'reflect-metadata';
-import { ExecutionContext, CanActivate, KernelJsInterceptor, CallHandler, PipeTransform, ExceptionFilter } from './pipeline';
+import { ExecutionContext, CanActivate, VeloJsInterceptor, CallHandler, PipeTransform, ExceptionFilter } from './pipeline';
 import { registerMicroserviceListeners } from './microservices';
 import { registerCronJobs } from './schedule';
 
@@ -72,7 +72,7 @@ export interface RouteDefinition {
 }
 
 // --- Dependency Injection Container ---
-export class KernelJsFactory {
+export class VeloJsFactory {
     static async create(moduleClass: any) {
         const app = new ApplicationContainer(moduleClass);
         await app.initialize();
@@ -236,7 +236,7 @@ export class ApplicationContainer {
             const reverseInterceptors = [...interceptors].reverse();
 
             for (const interceptorClass of reverseInterceptors) {
-                let interceptor: KernelJsInterceptor;
+                let interceptor: VeloJsInterceptor;
                 if (typeof interceptorClass === 'function') {
                     interceptor = this.resolveProvider(interceptorClass);
                 } else {
