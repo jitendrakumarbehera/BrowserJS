@@ -11,7 +11,7 @@ export declare class CLI {
     cmdCd(args: string[]): Promise<void>;
     cmdCat(args: string[]): Promise<void>;
     cmdEcho(args: string[]): Promise<void>;
-    cmdKernelJs(args: string[]): Promise<void>;
-    kerneljsNew(projectName: string): Promise<void>;
-    kerneljsStart(): Promise<void>;
+    cmdVeloJs(args: string[]): Promise<void>;
+    velojsNew(projectName: string): Promise<void>;
+    velojsStart(): Promise<void>;
 }

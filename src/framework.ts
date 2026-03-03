@@ -6,7 +6,7 @@ import * as scheduleApi from './schedule';
 import { setupMainThreadMessaging } from './messaging';
 
 // Expose the framework to the global window for standalone usage
-(window as any).KernelJs = {
+(window as any).VeloJs = {
     ...coreApi,
     ...pipelineApi,
     ...microservicesApi,

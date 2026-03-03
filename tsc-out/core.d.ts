@@ -22,7 +22,7 @@ export interface RouteDefinition {
     instance: any;
     methodName: string;
 }
-export declare class KernelJsFactory {
+export declare class VeloJsFactory {
     static create(moduleClass: any): Promise<ApplicationContainer>;
 }
 export declare class ApplicationContainer {

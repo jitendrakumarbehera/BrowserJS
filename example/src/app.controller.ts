@@ -1,4 +1,4 @@
-﻿import { Controller, Get, Post, Body, Param } from 'kerneljs/common';
+﻿import { Controller, Get, Post, Body, Param } from 'velojs/common';
 import { AppService } from './app.service';
 
 @Controller('hello')
