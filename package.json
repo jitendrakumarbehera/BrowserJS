@@ -1,6 +1,6 @@
 {
   "name": "velojs",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Browser-based VeloJS implementation",
   "main": "dist/index.js",
   "types": "tsc-out/framework.d.ts",
