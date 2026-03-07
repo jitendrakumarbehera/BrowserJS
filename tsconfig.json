@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "es2022",
+        "moduleResolution": "node",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "strict": false,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "baseUrl": "./src",
+        "outDir": "tsc-out-",
+        "declaration": true,
+        "types": [
+            "reflect-metadata"
+        ]
+    },
+    "include": [
+        "src/**/*"
+    ]
+}
